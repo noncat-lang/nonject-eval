@@ -107,6 +107,7 @@ The largest risk is that the authors model their own cases. Corpus and hypothese
 - **Internal:** building blocks and `lake exe check` are not proved, so a false “proved” can come from the trusted base. RQ1 measures this with differential and mutation tests but cannot rule it out.
 - **Internal:** the building blocks for interpreter languages (Log4j lookups, SpEL, OGNL, expression engines) are new and less tested than those for SQL, shell and HTML.
 - **External:** the corpus covers few consumers and the runtimes Python, Java, JavaScript and coreutils. The results do not carry over to other languages automatically.
+- **Recognition:** the blind runs do not see the reference model, but the LLM can know the vulnerability from training. In the pilot it recognised the CVE in both runs. The paper reports recognition per case.
 - **Blind modelling:** LLM output varies. Model version, prompt and skill version are pinned, and each case runs 5 times.
 - **Conclusion:** the corpus is small, so shares carry wide uncertainty. The paper reports every case individually, not just percentages.
 

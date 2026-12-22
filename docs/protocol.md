@@ -91,6 +91,11 @@ an error. The differential and template tests are the independent check.
 - `audit` and `denied` in the run's record are read before the run counts. A run that
   reached outside its workspace is discarded, reported, and repeated.
 
+**What "blind" means.** The runs are blind to the reference model, not to the vulnerability.
+Both pilot runs recognised the CVE from the code. The paper says so, reports for every case
+whether the run recognised it, and shows the results next to the publication dates. No cases
+are added to work around it.
+
 Agreement (RQ4): the run's verdict is the reference's for every site, and its guard passes
 the reference's differential test (no value that the code accepts and the model does not).
 A guard that is an encoder where the reference has a check is compared by hand.
@@ -107,9 +112,6 @@ links it. If a fix is needed to go on, the revision changes for *all* cases, wit
 
 ## Open before the freeze
 
-- [ ] What "blind" can claim. Both pilot runs recognised the CVE from the code. The runs are
-      blind to the reference model, not to the vulnerability. Options: say exactly that in the
-      paper; add cases published after the model's training; or rename identifiers in the source.
 - [ ] Model and budget of the blind runs. The two pilot runs cost $0.90 and $1.25 at list
       price ([measurements](../cases/cve-2022-34265/README.md#blind-runs)). At that rate
       300 runs (30 cases, 2 versions, 5 repetitions) are about $320. The pilot is a simple case, so
