@@ -1,0 +1,31 @@
+﻿Rang,Projekt,Art,Sprache,Verbreitung (Basis),Injection-Klassen,Beispiel-CVEs,Ansatz für die Vericoding-Lib
+1,jQuery,JS-Bibliothek (Frontend),JavaScript,Schätzung: auf einem Großteil aller Websites,XSS (DOM),"CVE-2020-11022, CVE-2020-11023",Kontextsensitiver Encoder (HTML)
+2,Apache Log4j 2,Logging-Bibliothek,Java,Schätzung: in nahezu jedem Java-Webservice-Stack,JNDI-Lookup-Injection,"CVE-2021-44228, CVE-2021-45046",Interpreter entfernen (keine Lookups in Daten)
+3,WordPress (Core + Plugins),CMS,PHP,"41,1 % aller Websites (W3Techs, Aug 2026)","SQLi, XSS (v. a. Plugins)","CVE-2022-21661 (WP_Query); 11.334 WP-Schwachstellen 2025 (Patchstack)","Kontextsensitiver Encoder (SQL, HTML)"
+4,"Python-Stdlib (urllib, http.client, email)",Standardbibliothek,Python,Schätzung: in jeder Python-Installation,CRLF-/Header-Injection,"CVE-2019-9740, CVE-2019-9947, CVE-2024-6923",Direkt: Header-Codec (Ablehnen statt Escapen)
+5,Apache HTTP Server,Webserver/Proxy,C,Schätzung: einer der meistgenutzten Webserver,HTTP Request Splitting,CVE-2023-25690,Direkt: Header-Codec
+6,Spring Framework / Spring Cloud,Web-Framework,Java,Schätzung: Standard-Framework für Java-Webservices,SpEL-Expression-Injection,"CVE-2022-22963, CVE-2022-22947",Interpreter entfernen
+7,Netty,Netzwerk-/HTTP-Bibliothek,Java,Schätzung: Basis vieler Java-Server und -Clients,HTTP-Header-Injection,CVE-2026-42578,Direkt: Header-Codec
+8,Laravel,Web-Framework,PHP,Schätzung: meistgenutztes PHP-Framework,CRLF-Injection (E-Mail-Regel),GHSA-5vg9-5847-vvmq,Direkt: Header-Codec
+9,Django,Web-Framework,Python,Schätzung: meistgenutztes Python-Full-Stack-Framework,SQLi im ORM,"CVE-2025-57833, CVE-2025-64459, CVE-2022-34265",Kontextsensitiver Encoder (SQL-Bezeichner)
+10,Ruby on Rails,Web-Framework,Ruby,"Schätzung: verbreitet, rückläufig",SQLi in ActiveRecord,"CVE-2023-22794, CVE-2012-2695",Kontextsensitiver Encoder (SQL)
+11,aiohttp,HTTP-Client/-Server,Python,Schätzung: Standard für async HTTP in Python,CRLF in Multipart-Headern,"CVE-2026-34514, CVE-2026-50269",Direkt: Header-Codec
+12,Jenkins,CI-Server,Java,Schätzung: verbreitetster selbst betriebener CI-Server,"Argument-Injection, Groovy-Script-Injection","CVE-2024-23897, CVE-2019-1003000 (Script Security)","Argument-Codec; Interpreter entfernen"
+13,GitLab CE,DevOps-Plattform,Ruby,Schätzung: verbreitetste selbst gehostete Git-Plattform,Command Injection (ExifTool),CVE-2021-22205,Interpreter entfernen
+14,Grafana,Monitoring/Dashboards,Go,Schätzung: Standard für Observability-Dashboards,"Command Injection über SQL Expressions, XSS",CVE-2024-9264,"Interpreter entfernen; Encoder (HTML)"
+15,Joomla,CMS,PHP,"1,2 % aller Websites (W3Techs, Aug 2026)",SQLi,"CVE-2015-7297, CVE-2017-8917",Kontextsensitiver Encoder (SQL)
+16,Magento Open Source,E-Commerce,PHP,Schätzung: verbreitet im Mittelstands-E-Commerce,"SQLi, XXE","CVE-2019-7139, CVE-2024-34102","Encoder (SQL); XML-Parser ohne Entities"
+17,Drupal,CMS,PHP,"0,7 % aller Websites (W3Techs, Aug 2026)","SQLi, Render-Array-Injection","CVE-2014-3704, CVE-2018-7600",Kontextsensitiver Encoder (SQL)
+18,PrestaShop,E-Commerce,PHP,"0,5 % aller Websites (W3Techs, Aug 2026)",SQLi (Core + Module),CVE-2022-31181,Kontextsensitiver Encoder (SQL)
+19,phpMyAdmin,DB-Admin-Weboberfläche,PHP,Schätzung: Standard auf Shared Hosting,"SQLi, Code Injection, XSS","CVE-2016-5734, CVE-2020-26935","Encoder (SQL, HTML)"
+20,Moodle,Lernplattform,PHP,Schätzung: verbreitetstes Open-Source-LMS,"Code Injection (Formelauswertung), SQLi",CVE-2024-43425,Interpreter entfernen
+21,Apache Struts 2,Web-Framework,Java,"Schätzung: Legacy, in Behörden/Banken noch verbreitet",OGNL-Injection,"CVE-2017-5638, CVE-2018-11776",Interpreter entfernen
+22,Roundcube,Webmail,PHP,Schätzung: verbreitetster Open-Source-Webmailer,"Command Injection, PHP Object Injection, XSS","CVE-2020-12641, CVE-2025-49113","Argument-Codec; Encoder (HTML)"
+23,Zabbix,Monitoring,PHP/C,Schätzung: weit verbreitet im Unternehmens-Monitoring,SQLi (API),CVE-2024-42327,Kontextsensitiver Encoder (SQL)
+24,n8n,Workflow-Automatisierung,TypeScript,Schätzung: stark wachsend,Expression-Injection,CVE-2025-68613 (KEV),Interpreter entfernen
+25,pgAdmin 4,DB-Admin-Weboberfläche,Python,Schätzung: Standard-GUI für PostgreSQL,Code Injection (eval),CVE-2025-2945,Interpreter entfernen
+26,Metabase,BI,Clojure,Schätzung: verbreitet im selbst gehosteten BI,JDBC-Connection-String-Injection,CVE-2023-38646,Kontextsensitiver Encoder (JDBC-URL)
+27,GLPI,IT-Asset-Management,PHP,"Schätzung: verbreitet in Europa (Behörden, Mittelstand)","SQLi, LDAP-Filter-Injection","CVE-2026-22044, CVE-2026-26263, CVE-2026-29047, CVE-2026-53629","Kontextsensitiver Encoder (SQL, LDAP)"
+28,LiteLLM,LLM-Gateway,Python,Schätzung: verbreiteter LLM-Proxy,Command Execution,CVE-2026-42271 (KEV),Interpreter entfernen
+29,Cacti,Netzwerk-Monitoring,PHP,"Schätzung: Nische, lange CVE-Historie","Command Injection, SQLi","CVE-2022-46169, CVE-2023-39361","Argument-Codec; Encoder (SQL)"
+30,FreePBX,Telefonanlage (Web-GUI),PHP,Schätzung: verbreitetste Asterisk-Oberfläche,SQLi bis RCE,"CVE-2025-57819 (KEV, CVSS 10)",Kontextsensitiver Encoder (SQL)
