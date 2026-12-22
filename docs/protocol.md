@@ -37,6 +37,9 @@ may accept **more** values than the code, never fewer. "Proved" for the larger s
 the code. The case marks the guard as `difftest = "superset"`, and `run_case.py` fails on
 every tested value that the code accepts and the model does not.
 
+"No mismatch" in `difftest` does not show that a guard is exact: a model can be exact just where
+the test draws its inputs. A guard is called exact only for a reason other than the test.
+
 A counterexample from a superset guard counts only if the code accepts its value.
 
 ## Verdicts
@@ -90,6 +93,7 @@ an error. The differential and template tests are the independent check.
 
 Agreement (RQ4): the run's verdict is the reference's for every site, and its guard passes
 the reference's differential test (no value that the code accepts and the model does not).
+A guard that is an encoder where the reference has a check is compared by hand.
 
 **Known gap.** The limits are enforced by the CLI, not by the operating system: code run by
 the workspace's Python could open a socket or another file. For the evaluation, run it in a
@@ -103,8 +107,13 @@ links it. If a fix is needed to go on, the revision changes for *all* cases, wit
 
 ## Open before the freeze
 
-- [ ] Model and budget of the blind runs. The pilot's measurements are in
-      [its README](../cases/cve-2022-34265/README.md#blind-runs).
+- [ ] What "blind" can claim. Both pilot runs recognised the CVE from the code. The runs are
+      blind to the reference model, not to the vulnerability. Options: say exactly that in the
+      paper; add cases published after the model's training; or rename identifiers in the source.
+- [ ] Model and budget of the blind runs. The two pilot runs cost $0.90 and $1.25 at list
+      price ([measurements](../cases/cve-2022-34265/README.md#blind-runs)). At that rate
+      300 runs (30 cases, 2 versions, 5 repetitions) are about $320. The pilot is a simple case, so
+      this is a lower estimate.
 - [ ] Container for the blind runs (see "Known gap").
 - [ ] Person-hours for RQ5: who records them, and how.
 
