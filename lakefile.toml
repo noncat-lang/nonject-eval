@@ -1,0 +1,14 @@
+name = "nonject-eval"
+defaultTargets = ["Cve202234265"]
+
+# The tool under evaluation, pinned. Do not change the revision during an evaluation
+# (docs/protocol.md); problems in nonject become issues in its repository.
+[[require]]
+name = "nonject"
+git = "https://github.com/noncat-lang/nonject"
+rev = "44f7567cc2ae139eeb04cd4a4d646b7f8102355b"
+
+# One library per case; the module is cases/<id>/<Module>.lean.
+[[lean_lib]]
+name = "Cve202234265"
+srcDir = "cases/cve-2022-34265"

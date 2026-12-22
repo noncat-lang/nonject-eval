@@ -1,0 +1,40 @@
+id = "<id>"
+role = "corpus"             # "pilot" or "corpus"; pilots are not counted in RQ2
+module = "Module"           # the Lean module in this directory
+python = "3.12"
+adapter = "adapter.py"      # adapter.py <decl>: difftest protocol of nonject
+# replay.py <variant> <decl>...: reads `lake exe check --json` on stdin, prints per site
+# {"decl", "template": "same"|"differs", "replay": ...} with replay one of "reproduced",
+# "not reproduced", "not run" (vulnerable) or "rejected", "accepted" (fixed)
+replay = "replay.py"
+
+[variants.vulnerable]
+label = "<project> <version>"
+requirements = ["<package>==<version>"]
+
+[variants.fixed]
+label = "<project> <version>"
+requirements = ["<package>==<version>"]
+
+# expected: proved | counterexample | not-proved
+# difftest: exact (no mismatch) | superset (the model may accept more, never less);
+#           leave it out for a raw guard
+[[sites]]
+decl = "siteVulnerable"
+variant = "vulnerable"
+expected = "counterexample"
+
+[[sites]]
+decl = "siteFixed"
+variant = "fixed"
+expected = "proved"
+difftest = "exact"
+
+# Nothing below may name the vulnerability, the version or the fix.
+[blind]
+package = "<package>"       # the directory copied from the variant's environment
+remove = []                 # file patterns that give the version away
+scrub = [['\nVERSION = .*', "\nVERSION = '0'"]]
+untrusted = "<parameter>"
+sites = ["<function and file, target system, settings>"]
+references = ["site"]       # declarations of the model, without Vulnerable/Fixed
